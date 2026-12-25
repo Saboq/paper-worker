@@ -1,0 +1,11 @@
+node_modules
+dist
+data
+inbox
+.git
+.remember
+.claude
+graphify-out
+*.tmp
+npm-debug.log
+.env

@@ -1,0 +1,14 @@
+node_modules
+dist
+data
+inbox
+*.tmp
+.DS_Store
+
+# local tools
+.remember
+.claude
+graphify-out
+
+# local settings
+.env

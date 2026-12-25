@@ -1,0 +1,36 @@
+# Start:   docker compose up -d --build
+# App:     http://localhost:5199
+# MCP:     http://localhost:5199/mcp   (Claude Code, Codex, Cursor, …)
+services:
+  paper-worker:
+    build: .
+    image: paper-worker:latest
+    container_name: paper-worker
+    restart: unless-stopped
+    ports:
+      # Only reachable from this computer. Paper Worker has no login – keep it that way.
+      - "127.0.0.1:5199:8080"
+    environment:
+      # Language until one is chosen in the app: en | de
+      APP_LANG: ${APP_LANG:-}
+      # Optional: higher limits at Semantic Scholar / open access search via Unpaywall
+      S2_API_KEY: ${S2_API_KEY:-}
+      UNPAYWALL_EMAIL: ${UNPAYWALL_EMAIL:-}
+      # Number of automatic backups to keep
+      BACKUP_KEEP: ${BACKUP_KEEP:-14}
+    volumes:
+      - paper-data:/data
+      # Inbox: drop PDFs here and they are imported automatically (subfolder = project)
+      - ${INBOX:-./inbox}:/inbox
+      # Backups outside the volume: also set BACKUP_DIR=/backups above
+      # - ~/PaperWorker-Backups:/backups
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    cap_drop: [ALL]
+
+volumes:
+  paper-data:
+    name: paper-worker-data
